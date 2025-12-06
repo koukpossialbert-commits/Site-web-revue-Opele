@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ọ̀pẹ̀lẹ̀ - Revue LSH | Lettres et Sciences Humaines</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #1b5e20;
+            --secondary-gold: #d4af37;
+            --light-bg: #f5f5f5;
+            --white: #ffffff;
+            --text-dark: #333333;
+            --accent-maroon: #8b1538;
+        }
+
+        body {
+            font-family: 'Lato', 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Georgia', 'Garamond', serif;
+            color: var(--primary-green);
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-top {
+            background: var(--primary-green);
+            color: var(--white);
+            padding: 10px 0;
+            text-align: center;
+            font-size: 0.9em;
+        }
+
+        .logo-section {
+            text-align: center;
+            padding: 20px;
+            background: var(--white);
+        }
+
+        .logo-section h1 {
+            font-size: 2.5em;
+            color: var(--primary-green);
+            margin-bottom: 5px;
+        }
+
+        .logo-section .subtitle {
+            color: var(--secondary-gold);
+            font-size: 1.1em;
+            font-style: italic;
+        }
+
+        .issn-info {
+            font-size: 0.9em;
+            color: var(--text-dark);
+            margin-top: 5px;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--accent-maroon);
+            padding: 0;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav li {
+            position: relative;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 15px 20px;
+            display: block;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: var(--primary-green);
+            min-width: 200px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a {
+            padding: 12px 16px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--accent-maroon) 100%);
+            color: var(--white);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .hero h2 {
+            color: var(--white);
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--secondary-gold);
+            color: var(--text-dark);
+            font-weight: bold;
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--primary-green);
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Section Styles */
+        section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 2em;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+            border-bottom: 3px solid var(--secondary-gold);
+            padding-bottom: 10px;
+        }
+
+        /* Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+
+        .card h3 {
+            color: var(--accent-maroon);
+            margin-bottom: 15px;
+        }
+
+        /* Announcement Box */
+        .announcement {
+            background: #fff3cd;
+            border-left: 5px solid var(--secondary-gold);
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 5px;
+        }
+
+        .announcement h3 {
+            color: var(--accent-maroon);
+            margin-bottom: 10px;
+        }
+
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: var(--white);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: var(--primary-green);
+            color: var(--white);
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background: var(--light-bg);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-green);
+            color: var(--white);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: left;
+        }
+
+        .footer-section h3 {
+            color: var(--secondary-gold);
+            margin-bottom: 15px;
+        }
+
+        .footer-section a {
+            color: var(--white);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .footer-section a:hover {
+            color: var(--secondary-gold);
+        }
+
+        .copyright {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+            }
+
+            .hero h2 {
+                font-size: 1.8em;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .logo-section h1 {
+                font-size: 2em;
+            }
+        }
+
+        /* Content Page Styles */
+        .content-page {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .content-page h2 {
+            color: var(--accent-maroon);
+            margin-bottom: 20px;
+        }
+
+        .content-page h3 {
+            color: var(--primary-green);
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .content-page ul, .content-page ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        .content-page li {
+            margin-bottom: 8px;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: var(--primary-green);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1em;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Hidden class for page navigation */
+        .page-content {
+            display: none;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            background: var(--accent-maroon);
+            color: var(--white);
+            padding: 15px 0;
+            text-align: center;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            Revue scientifique pluridisciplinaire à comité de lecture | Publication trimestrielle en Open Access
+        </div>
+        
+        <div class="logo-section">
+            <h1>Ọ̀pẹ̀lẹ̀</h1>
+            <div class="subtitle">Revue LSH - Lettres et Sciences Humaines</div>
+            <div class="issn-info">Vol. 1, No. 1 | Janvier 2026</div>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="#" onclick="showPage('home')">Accueil</a></li>
+                <li class="dropdown">
+                    <a href="#" onclick="showPage('about')">À propos ▾</a>
+                    <div class="dropdown-content">
+                        <a href="#" onclick="showPage('about')">Histoire & Symbolique</a>
+                        <a href="#" onclick="showPage('mission')">Mission et Vision</a>
+                        <a href="#" onclick="showPage('ethics')">Politique Éthique</a>
+                    </div>
+                </li>
+                <li><a href="#" onclick="showPage('call')">Appels à contributions</a></li>
+                <li><a href="#" onclick="showPage('instructions')">Instructions aux auteurs</a></li>
+                <li><a href="#" onclick="showPage('submit')">Soumission en ligne</a></li>
+                <li class="dropdown">
+                    <a href="#" onclick="showPage('issues')">Numéros publiés ▾</a>
+                    <div class="dropdown-content">
+                        <a href="#" onclick="showPage('current')">Numéro courant</a>
+                        <a href="#" onclick="showPage('archives')">Archives</a>
+                    </div>
+                </li>
+                <li><a href="#" onclick="showPage('committee')">Comité éditorial</a></li>
+                <li><a href="#" onclick="showPage('openaccess')">Open Access</a></li>
+                <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HOME PAGE -->
+        <div id="home" class="page-content active">
+            <section class="hero">
+                <h2>Bienvenue sur la Revue Ọ̀pẹ̀lẹ̀</h2>
+                <p>Une revue scientifique pluridisciplinaire dédiée aux Lettres, Langues, Arts, Communication, Histoire, Archéologie et Sciences humaines et sociales. Inspirée de la tradition yoruba, Ọ̀pẹ̀lẹ̀ incarne l'interprétation, la médiation et le dialogue des savoirs.</p>
+                <div class="cta-buttons">
+                    <a href="#" onclick="showPage('call')" class="btn btn-primary">📢 Appel à contribution</a>
+                    <a href="#" onclick="showPage('submit')" class="btn btn-secondary">✍️ Soumettre un article</a>
+                    <a href="#" onclick="showPage('current')" class="btn btn-secondary">📖 Dernier numéro</a>
+                </div>
+            </section>
+
+            <div class="container">
+                <div class="announcement">
+                    <h3>🔔 Annonce importante</h3>
+                    <p><strong>Appel à contribution pour le Vol. 1, No. 1 (Janvier 2026)</strong></p>
+                    <p>📅 Date limite de soumission : <strong>30 décembre 2025</strong></p>
+                    <p>📅 Parution : <strong>30 janvier 2026</strong></p>
+                    <p><a href="#" onclick="showPage('call')" style="color: var(--accent-maroon); font-weight: bold;">→ Consulter l'appel complet</a></p>
+                </div>
+
+                <section>
+                    <h2 class="section-title">Pourquoi publier dans Ọ̀pẹ̀lẹ̀ ?</h2>
+                    <div class="cards-grid">
+                        <div class="card">
+                            <h3>🌍 Visibilité internationale</h3>
+                            <p>Diffusion en libre accès (Open Access) pour maximiser l'impact de vos recherches auprès de la communauté scientifique mondiale.</p>
+                        </div>
+                        <div class="card">
+                            <h3>🔍 Évaluation rigoureuse</h3>
+                            <p>Processus d'évaluation par les pairs en double aveugle garantissant la qualité scientifique des publications.</p>
+                        </div>
+                        <div class="card">
+                            <h3>🤝 Interdisciplinarité</h3>
+                            <p>Un espace de dialogue entre disciplines, méthodologies et cultures dans le champ des Sciences Humaines.</p>
+                        </div>
+                        <div class="card">
+                            <h3>🏛️ Valorisation des savoirs africains</h3>
+                            <p>Promotion de la recherche africaine et des épistémologies alternatives souvent marginalisées.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2 class="section-title">Champs disciplinaires</h2>
+                    <div class="cards-grid">
+                        <div class="card">
+                            <h3>📚 Lettres et Langues</h3>
+                            <p>Littérature, linguistique, études linguistiques et littéraires comparées</p>
+                        </div>
+                        <div class="card">
+                            <h3>🎭 Arts et Communication</h3>
+                            <p>Arts visuels, arts du spectacle, communication, médias</p>
+                        </div>
+                        <div class="card">
+                            <h3>🏺 Histoire et Archéologie</h3>
+                            <p>Histoire, archéologie, patrimoine culturel</p>
+                        </div>
+                        <div class="card">
+                            <h3>👥 Sciences humaines et sociales</h3>
+                            <p>Anthropologie, sociologie, philosophie, didactique et éducation</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- ABOUT PAGE -->
+        <div id="about" class="page-content">
+            <div class="breadcrumb">Home » À propos</div>
+            <div class="container">
+                <div class="content-page">
+                    <h2>Histoire & Symbolique : Ọ̀pẹ̀lẹ̀</h2>
+                    
+                    <p>La création d'une revue scientifique est un acte fondateur qui engage une vision du monde, une éthique de la connaissance et une volonté de dialogue entre les disciplines. <strong>Ọ̀pẹ̀lẹ̀</strong> incarne cette ambition.</p>
+
+                    <h3>Origine du nom</h3>
+                    <p>Le nom <strong>Ọ̀pẹ̀lẹ̀</strong> est emprunté à la chaîne de divination du Fa (ou Ifá) dans la tradition yoruba. Il porte en lui une symbolique profonde, liée à la quête de sens, à l'interprétation des signes et à la médiation entre le visible et l'invisible.</p>
+
+                    <p>Dans la spiritualité yoruba, l'Ọ̀pẹ̀lẹ̀ est un instrument sacré utilisé par les Babalawo (prêtres de Ifá) pour interroger le destin, interpréter les messages d'Orunmila (divinité de la sagesse) et guider les communautés. Composée de huit demi-cosses de noix de palme ou de chaînettes métalliques, elle incarne la connexion entre le matériel et le spirituel, l'humain et le divin. Chaque jet de l'Ọ̀pẹ̀lẹ̀ génère des configurations (les Odù), interprétées comme des récits mythiques ou des conseils pour résoudre des problèmes existentiels.</p>
+
+                    <h3>Ọ̀pẹ̀lẹ̀ : une métaphore pour la recherche scientifique</h3>
+                    <p>Le nom Ọ̀pẹ̀lẹ̀ n'est pas un simple emprunt exotique : il propose une analogie féconde avec la démarche scientifique.</p>
+
+                    <ul>
+                        <li><strong>L'interprétation des signes :</strong> Comme le Babalawo déchiffre les Odù, le chercheur analyse des textes, des artefacts, des pratiques culturelles ou des données pour en extraire du sens.</li>
+                        
+                        <li><strong>La médiation :</strong> L'Ọ̀pẹ̀lẹ̀ relie les mondes ; la revue veut relier les disciplines (littérature, langues, archéologie, arts, etc.), les méthodologies et les cultures.</li>
+                        
+                        <li><strong>La responsabilité éthique :</strong> Le Babalawo agit pour le bien commun ; la revue se veut un espace de savoirs engagés, conscient de leur impact social.</li>
+                    </ul>
+
+                    <p>Ce nom inscrit la revue dans une épistémologie non-occidentale, valorisant les savoirs africains et les modes de pensée alternatifs, souvent marginalisés dans l'académie dominante.</p>
+
+                    <h3>Notre identité</h3>
+                    <p><strong>Ọ̀pẹ̀lẹ̀</strong> est une revue scientifique pluridisciplinaire à comité de lecture qui publie des travaux originaux en Lettres, Langues, Arts et Communication, Histoire et Archéologie, ainsi qu'en Sciences humaines et sociales, avec une ouverture marquée sur la didactique et l'éducation dans une perspective interdisciplinaire.</p>
+
+                    <p>C'est une revue scientifique, à évaluation par les pairs en double aveugle, et publiée trimestriellement.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MISSION PAGE -->
+        <div id="mission" class="page-content">
+            <div class="breadcrumb">Home » Mission et Vision</div>
+            <div class="container">
+                <div class="content-page">
+                    <h2>Mission et Vision</h2>
+                    
+                    <h3>Notre Mission</h3>
+                    <p>La revue <strong>Ọ̀pẹ̀lẹ̀</strong> s'adresse aux enseignant·e·s-chercheur·e·s et chercheur·e·s africains et internationaux désireux de diffuser et de valoriser leurs travaux scientifiques auprès de la société et de la communauté académique mondiale.</p>
+
+                    <p>Elle s'inscrit dans une démarche d'éthique éditoriale inclusive, fondée sur la diversité des approches, la transparence du processus de relecture par les pairs et l'ouverture à des contributions interdisciplinaires.</p>
+
+                    <h3>Nos Objectifs</h3>
+                    <p>La revue vise à contribuer de manière significative aux grands enjeux contemporains de la recherche :</p>
+                    <ul>
+                        <li>Les transformations économiques mondiales et les inégalités sociales</li>
+                        <li>Les déséquilibres internes des États</li>
+                        <li>Les mutations du nouvel ordre géopolitique</li>
+                        <li>Les défis environnementaux (sécheresse, inondations, pandémies, changement climatique)</li>
+                        <li>L'évolution de l'apprentissage humain à l'ère des nouvelles technologies</li>
+                    </ul>
+
+                    <h3>Notre Vision</h3>
+                    <p>Consciente des inégalités d'accès à la connaissance, la revue <strong>Ọ̀pẹ̀lẹ̀</strong> adopte un modèle en libre accès (open access) afin de rendre les savoirs disponibles à tous, notamment aux institutions et chercheurs du Sud.</p>
+
+                    <p>Elle valorise également la diversité des formats éditoriaux, en accueillant aussi bien des articles scientifiques approfondis que des entretiens, des comptes rendus de terrain, des créations artistiques ou des analyses critiques, favorisant ainsi un dialogue fécond entre les disciplines, les cultures et les générations de chercheurs.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ETHICS PAGE -->
+        <div id="ethics" class="page-content">
+            <div class="breadcrumb">Home » Politique Éthique</div>
+            <div class="container">
+                <div class="content-page">
+                    <h2>Politique Éthique</h2>
+                    
+                    <h3>Évaluation par les pairs</h3>
+                    <p>Tous les articles soumis à la revue <strong>Ọ̀pẹ̀lẹ̀</strong> font l'objet d'une <strong>double évaluation anonyme (double-blind peer review)</strong>.</p>
+
+                    <p>Les évaluateurs examinent :</p>
+                    <ul>
+                        <li>La pertinence du sujet et la rigueur méthodologique</li>
+                        <li>La qualité de l'analyse et de la discussion</li>
+                        <li>L'originalité de la contribution</li>
+                        <li>La clarté de la langue et de la présentation</li>
+                    </ul>
+
+                    <h3>Originalité et intégrité scientifique</h3>
+                    <p>Les auteurs doivent certifier que leur manuscrit est :</p>
+                    <ul>
+                        <li>Original et inédit</li>
+                        <li>Non publié ailleurs</li>
+                        <li>Exempt de plagiat</li>
+                        <li>Exempt de toute utilisation d'IA générative</li>
+                    </ul>
+
+                    <p>La revue <strong>Ọ̀pẹ̀lẹ̀</strong> applique un contrôle de similarité avant l'envoi en évaluation. Tout cas de plagiat avéré entraînera le rejet du texte.</p>
+
+                    <h3>Décolonisation du savoir</h3>
+                    <p>La revue s'inscrit dans une démarche de décolonisation des savoirs, valorisant les épistémologies non-occidentales et les recherches africaines souvent marginalisées dans l'académie dominante.</p>
+
+                    <h3>Transparence</h3>
+                    <p>Le processus éditorial est transparent, avec un comité scientifique international et un comité de lecture clairement identifiés. Les décisions éditoriales sont communiquées aux auteurs avec des justifications détaillées.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CALL FOR PAPERS -->
+        <div id="call" class="page-content">
+            <div class="breadcrumb">Home » Appel à contribution N° janvier 2025</div>
+            <div class="container">
+                <div class="content-page">
+                    <h2>Appel à contribution - Vol. 1, No. 1, Janvier 2026</h2>
+                    
+                    <div class="announcement">
+                        <h3>📅 Dates importantes</h3>
+                        <ul>
+                            <li><strong>Lancement de l'appel :</strong> 15 octobre 2025</li>
+                            <li><strong>Date limite de soumission :</strong> 30 décembre 2025</li>
+                            <li><strong>Parution :</strong> 30 janvier 2026</li>
+                        </ul>
+                    </div>
+
+                    <h3>Contexte de création de la revue</h3>
+                    <p>La création d'une revue scientifique est un acte fondateur qui engage une vision du monde, une éthique de la connaissance et une volonté de dialogue entre les disciplines. <strong>Ọ̀pẹ̀lẹ̀</strong> incarne cette ambition.</p>
+
+                    <h3>Thématiques</h3>
+                    <p>Pour son premier numéro, la revue <strong>Ọ̀pẹ̀lẹ̀</strong> accueille des contributions dans tous les domaines des Lettres et Sciences Humaines (LSH) :</p>
+                    <ul>
+                        <li>Lettres, Langues et Linguistique</li>
+                        <li>Arts et Communication</li>
+                        <li>Histoire et Archéologie</li>
+                        <li>Sciences humaines et sociales</li>
+                        <li>Didactique et Éducation</li>
+                        <li>Technologies éducatives et Innovation</li>
+                    </ul>
+
+                    <h3>Nature des articles acceptés</h3>
+                    <p>La revue publie :</p>
+                    <ul>
+                        <li>Des articles scientifiques inédits présentant des résultats de recherche originaux</li>
+                        <li>Des articles de synthèse (revues de littérature)</li>
+                        <li>Des comptes rendus de terrain ou entretiens scientifiques</li>
+                        <li>Des études critiques, notes de recherche ou réflexions théoriques</li>
+                    </ul>
+
+                    <h3>📧 Soumission</h3>
+                    <p><strong>E-mail :</strong> <a href="mailto:revueopele@gmail.com">revueopele@gmail.com</a></p>
+
+                    <h3>💰 Frais de Soumission et de Publication</h3>
+                    <table>
+                        <tr>
+                            <th>Type de frais</th>
+                            <th>Montant (FCFA)</th>
+                            <th>Montant (EUR)</th>
+                        </tr>
+                        <tr>
+                            <td>Frais d'instruction (à la soumission)</td>
+                            <td>20 000 FCFA</td>
+                            <td>30,66 €</td>
+                        </tr>
+                        <tr>
+                            <td>Frais de publication (si accepté)</td>
+                            <td>30 000 FCFA</td>
+                            <td>46 €</td>
+                        </tr>
+                    </table>
+
+                    <h3>💳 Moyens de paiement</h3>
+                    <p>Le règlement doit être effectué exclusivement via les canaux suivants :</p>
+                    <ul>
+                        <li>Western Union</li>
+                        <li>MoneyGram</li>
+                        <li>Ria</li>
+                        <li>Orange Money</li>
+                        <li>Moov Money</li>
+                    </ul>
+
+                    <div style="margin-top: 30px; text-align: center;">
